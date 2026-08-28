@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interview at karat</title>
+</head>
+
+<body>
+
+<div id="root"></div>
+
+  <script type="text/javascript">
+    /*
+    While working on the website for a blog you decide to add a simple comment section. This comment section will allow users to make comments on posts, and edit those comments.
+    
+    The requirements for the comment feature are:
+    - When run, the page should load 3 comments. The ability to load more than 3 comments is not required at this time.
+    - Users can click on a comment to open the edit feature.
+    - In edit mode, there is a "Save" button to the right of the comment.
+    - Clicking "Save" should return the comment to view mode with the edits applied.
+    - Only one comment can be editable at a time. Clicking to edit another comment should discard any unsaved changes to the previously edited comment.
+    - There should be a "Cancel" button to discard the current edit and return to view mode.
+    
+    This endpoint can be used to fetch comments for a blog post to test your development: https://dummyjson.com/posts/1/comments?limit=3. Each comment has the following structure:
+    {
+      "comments": [
+        {
+          "id": 1,
+          "userId": 2,
+          "body": "This is a comment."
+        }
+      ]
+    }
+    
+    */
+
+    const dataElement = document.getElementById('root');
+
+    const commentBox = (comment) => {
+      const p = document.createElement('input');
+      p.type = 'text';
+      p.value = comment.body;
+      const actionButtons = document.createElement('div');
+      const saveButton = document.createElement('button');
+      saveButton.innerHTML = 'Save';
+
+      const cancelButton = document.createElement('button');
+      cancelButton.innerHTML = 'Cancel';
+
+      actionButtons.append(saveButton);
+      actionButtons.append(cancelButton);
+
+      dataElement.append(p);
+      dataElement.append(actionButtons);
+    };
+
+    let comments = [];
+    const commentList = async () => {
+      const data = await fetch('https://dummyjson.com/posts/1/comments?limit=3');
+      const res = await data.json();
+      const comments = res.comments;
+      comments.forEach(c => {
+      commentBox(c);
+        // let isEditing = false;
+        // saveButton.addEventListener('click', () => {
+        //   isEditing = false;
+        //   p.style.display = 'block';
+        //   actionButtons.style.display = 'none';
+        // });
+        // cancelButton.addEventListener('click', () => {
+        //   isEditing = false;
+        //   p.style.display = 'block';
+        //   actionButtons.style.display = 'none';
+        // });
+        // p.addEventListener('click', () => {
+        //   if (!isEditing) {
+        //     isEditing = true;
+        //     p.style.display = 'none';
+        //     actionButtons.style.display = 'block';
+        //   }
+        // });
+        // dataElement.append(actionButtons);
+      });
+    };
+
+    commentList();
+
+  </script>
+
+
+
+</body>
+
+</html>

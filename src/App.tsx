@@ -1,6 +1,8 @@
 import { useState } from 'react';
 // import { PostList } from "./PostList";
 import "./styles.css";
+import { PostList3 } from './PostList3';
+import { PostList2 } from './PostList2';
 
 const App = () => {
 
@@ -27,7 +29,7 @@ const App = () => {
       <button className="button is-secondary" onClick={doClickF}>
         clickF
       </button>
-      {/* <PostList /> */}
+      <PostList2 />
 
       <form className="box">
         <div className="field">

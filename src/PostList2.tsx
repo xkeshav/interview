@@ -34,7 +34,7 @@ const throttle = <T extends (...args: any[]) => void>(fn: T, delay: number) => {
 }
 
 
-const PostList = () => {
+const PostList2 = () => {
   const [data, setData] = useState<Post[]>([] as Post[]);
   const scroller = useRef<HTMLDivElement | null>(null);
   const [pageNum, setPageNum] = useState(1);
@@ -56,10 +56,10 @@ const PostList = () => {
   const handleScroll = () => {
     if (!scroller.current) return;
 
-    const { offsetHeight, scrollHeight, scrollTop } = scroller.current;
-    console.log({ offsetHeight, scrollHeight, scrollTop });
-    const totalHeight = offsetHeight + scrollTop;
-    const heightDiff = Math.abs(scrollHeight - totalHeight);
+    const { clientHeight, scrollHeight, scrollTop } = scroller.current;
+    console.log({ clientHeight, scrollHeight, scrollTop });
+    const totalHeight = clientHeight + scrollTop;
+    const heightDiff = scrollHeight - totalHeight;
 
     console.log(`%c ${isScrolledRef.current}`, 'font-size:1rem;color:yellow');
     document.body.style.setProperty('--scroll', heightDiff.toString());
@@ -97,4 +97,4 @@ const PostList = () => {
   );
 };
 
-export { PostList };
+export { PostList2 };
