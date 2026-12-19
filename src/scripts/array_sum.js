@@ -26,3 +26,5 @@ const findPair = (input, sum) => {
 };
 
 findPair(input, target);
+
+

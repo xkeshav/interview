@@ -2,7 +2,7 @@
 
 const inputArray = [2, 1, 4, 3, 0, 0, 3];
 
-// Output: The largest subarray is { 0, 2, 1, 4, 3 }
+// Output: The largest subarray is { 2, 1, 4, 3, 0 }
 
 // const inputArray = [2, 0, 2, 0, 4, 3, 0, 0]; // output [2,0,4,3]
 
@@ -69,11 +69,11 @@ const largestSubArray = (arr) => {
       op.push(diff);
     }
     // find maximum difference value
-    const maxx = Math.max(...op);
-    const mIndex = op.indexOf(maxx);
+    const max = Math.max(...op);
+    const mIndex = op.indexOf(max);
     // retrieve maximum difference array from indexedArray
-    const [min, max] = indexedArray[mIndex];
-    const output = arr.slice(min, max);
+    const [min_, max_] = indexedArray[mIndex];
+    const output = arr.slice(min_, max_);
     // recursively call for next found array for the same
     return largestSubArray(output);
   }

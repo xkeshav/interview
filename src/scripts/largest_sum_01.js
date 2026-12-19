@@ -3,7 +3,7 @@
 For example,
 
 Input:  { 0, 0, 1, 0, 1, 0, 0 }
- 
+
 Output: Largest subarray is { 0, 1, 0, 1 } or { 1, 0, 1, 0 } */
 
 const input = [0, 0, 1, 0, 1, 0, 0];
