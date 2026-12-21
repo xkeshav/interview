@@ -14,8 +14,8 @@ const one = new Person('one');
 const two = new Person('two');
 const three = new Person('three');
 
-getData(one);
+getData(one); // one has name
 Person.prototype.getData = getData;
 console.log({ Person });
-Person.getData(two);
-getData.call(two, one);
+Person.getData(two); // 
+getData.call(two, one); // two has name
